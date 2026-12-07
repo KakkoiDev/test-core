@@ -103,17 +103,17 @@ remove the test knowingly) and the controls no test uses ("not verified"; a fail
 
 | Package | Version | Licence |
 |---|---|---|
-| pytest | 9.1.1 | MIT |
-| pytest-playwright | 0.9.0 | Apache-2.0 |
-| playwright (Python) | 1.56.0 | Apache-2.0 |
-| fastapi | 0.142.2 | MIT |
-| httpx | 0.28.1 | BSD-3-Clause |
-| uvicorn | 0.53.0 | BSD-3-Clause |
-| vitest | 5.0.3 | MIT |
-| @playwright/test | 1.56.1 | Apache-2.0 |
+| pytest | 9.2.0 | MIT |
+| pytest-playwright | 0.10.0 | Apache-2.0 |
+| playwright (Python) | 1.65.3 | Apache-2.0 |
+| fastapi | 0.165.2 | MIT |
+| httpx | 0.29.0 | BSD-3-Clause |
+| uvicorn | 0.55.0 | BSD-3-Clause |
+| vitest | 5.1.2 | MIT |
+| @playwright/test | 1.65.2 | Apache-2.0 |
 
-Every transitive package is pinned too: `requirements.lock` (with hashes, resolved with `--exclude-newer 2026-10-05`)
-and `package-lock.json`. Both Playwright versions use Chromium build 1194.
+Every transitive package is pinned too: `requirements.lock` (with hashes, resolved with `--exclude-newer 2026-12-07`)
+and `package-lock.json`. Both Playwright versions use Chromium build 1255.
 
 ## Run locally
 
@@ -122,12 +122,13 @@ Prerequisites: Python 3.11+, Node.js 22.13+ (24 recommended; `node:sqlite`), an 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install --require-hashes -r requirements.lock
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
-export TEST_CORE_CHROME="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1194/chrome-mac/headless_shell"
+export TEST_CORE_CHROME="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell"
 .venv/bin/python -m pytest          # tools, catalog and every Python recipe
 npm test                            # Vitest, node --test and @playwright/test
 ```
 
-`TEST_CORE_CHROME` (or `PI_TEST_CHROME`) points both languages at a Chromium already on the machine, so nothing is
+`TEST_CORE_CHROME` (or `PI_TEST_CHROME`) points both languages at a Chromium already on the machine (the path above is
+for Apple silicon; Intel Macs have `chrome-headless-shell-mac-x64`), so nothing is
 downloaded. Without it, `npx playwright install chromium` provides one (CI does this, and only CI).
 
 Tests are offline: the repository's `conftest.py` fails any Python connection to another machine, and the browser
